@@ -1,0 +1,19 @@
+*{box-sizing:border-box}body{margin:0;background:white;color:#153542;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:9004px;margin:auto;padding:clamp(10px,2.5vw,28px)}
+header,.legend,#controls,label,.switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.legend{justify-content:space-between}
+header{border-left:4px solid #007c80;padding-left:14px;margin-bottom:20px}
+h1{font-size:clamp(17px,2.6vw,22px);margin:0;letter-spacing:.01em}
+p{margin:4px 0 0;color:#496574;font-size:13px}
+strong,b,.gap{background:#fff1df;color:#954400}
+strong,b{padding:3px 9px;border-radius:4px;font-size:12px}
+button,select{color:inherit;background:white;border:1px solid #b9cdd3;border-radius:5px;padding:6px 8px;font:inherit;font-size:13px;cursor:pointer}
+button:hover{border-color:#007c80}button[aria-pressed=true]{background:#006f73;color:white;border-color:#006f73}
+.switch{gap:0;margin-right:auto}.switch button:first-child{border-radius:6px 0 0 6px}.switch button:last-child{border-radius:0 6px 6px 0}
+label{font-size:12px;color:#45606d}select{max-width:144px}input{accent-color:#007c80}
+#plot{height:clamp(300px,43vw,410px)}.legend{color:#53717e;font-size:12px;overflow-wrap:anywhere}
+details{margin-top:20px;border-top:1px solid #d8e4e8}summary{padding:12px 0;cursor:pointer;font-weight:600}
+.table{max-height:250px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #e3ebef}th{position:sticky;top:0;background:#eef5f6}
+td:nth-child(2),th:nth-child(2){text-align:right;padding-right:6%}td:last-child{color:#006f73}.gap td{color:#954400}
+@media(max-width:560px){.switch{width:100%}#controls{gap:5px}select{max-width:115px}label{gap:2px}th,td{padding:7px 5px;font-size:12px}}

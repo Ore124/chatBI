@@ -1,0 +1,28 @@
+production:
+  aliases: [产量, 产出, 良品数]
+  table: DemoReports
+  line: WorkLine
+  time: WorkDate
+  value: AcceptedCount
+  grains: [day, shift]
+  calculation: latest_report
+ppm: {aliases: [PPM, 报废率], calculation: scrap_ppm, grains: [shift]}
+live: {aliases: [实时产量, 实时OEE], calculation: andon_oee}
+hourly: {aliases: [小时产量, 每小时产量], calculation: andon_delta, grains: [hour]}
+utrel: {aliases: [UTREL, 相对利用率], calculation: duration_ratio}
+utabs: {aliases: [UTabs, 绝对利用率], table: DemoMonthlyUse, line: LineKey, time: Month, value: UTabs, grains: [month], mock_only: true}
+oee: {aliases: [OEE, 设备综合效率], table: DemoEfficiency, line: WorkLine, time: WorkDate, value: ObservedOee, target: GoalOee, grains: [day], calculation: source_value}
+downtime: {aliases: [停机, 损失], table: DemoStops, line: WorkLine, time: WorkDate, value: LostDuration, grains: [day, shift]}
+reaction: {aliases: [Reaction Limit, 反应极限, 质量异常, 围堵], table: DemoAlerts, line: WorkLine, time: WorkDate, value: BadUnits, grains: [day, shift]}
+electric: {aliases: [电能, 用电, 电耗], table: DemoPower, identifier: "electric", grains: [hour, day]}
+gas: {aliases: [气能, 用气, 气耗], table: DemoGas, identifier: "gas", grains: [hour, day]}
+meters: {aliases: [表计, 电表, 气表], table: DemoMeters, line: AreaLabel}
+ct: {aliases: [历史CT, 历史节拍], table: DemoCycles, line: CycleLineKey, time: CycleDay, value: CT, mock_only: true}
+live_ct: {aliases: [实时CT, 实时节拍], table: DemoCycleSamples, line: LineKey, time: MeasuredAt, value: CT, mock_only: true}
+hour_ct: {aliases: [小时CT], table: DemoHourlyCycles, line: LineKey, time: Hour, value: CT, mock_only: true}
+process: {aliases: [工序结果, 工序合格率], table: DemoRuns, line: LineKey, time: MeasuredAt}
+items: {aliases: [测试项, 测量值], tables: [DemoMeasurements, DemoReadings]}
+trace: {aliases: [DMC, 物料UID], table: DemoParts}
+equipment: {aliases: [设备, 主数据]}
+line: {aliases: [线号, 线名]}
+shift: {aliases: [班次信息, 当前班次]}

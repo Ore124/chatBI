@@ -1,0 +1,14 @@
+**
+!backend/
+!backend/app/
+!backend/app/**
+!backend/config/
+!backend/config/**
+!backend/pyproject.toml
+!mock_server/
+!mock_server/**
+**/__pycache__/
+**/*.local.yaml
+**/*.pem
+**/*.key
+**/.env*

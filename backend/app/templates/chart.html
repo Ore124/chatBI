@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ data.title }}</title>
+<link href="{{ base }}/static/chart.v1.css" rel="stylesheet">
+<script defer src="{{ base }}/static/plotly-3.1.0.min.js"></script>
+<script defer src="{{ base }}/static/runtime.v1.js?v=2"></script>
+</head>
+<body>
+<main>
+<header><div>
+<h1>{{ data.title }}</h1>
+<p>{{ data.summary }}</p></div>
+{% if data.mock %}<strong>模拟数据</strong>{% endif %}</header>
+<section>
+<div id="controls">
+{% if data.mode=='trend' %}
+<div class="switch"><button id="line" aria-pressed="true">折线</button><button id="bar" aria-pressed="false">柱状</button></div>
+<label>从 <select id="start" aria-label="起点"></select></label>
+<label>至 <select id="end" aria-label="终点"></select></label>
+<button id="reset">全时段</button>
+{% elif data.mode=='ranking' %}
+<label>时段 <input type="range" id="rank" value="0" min="0" max="{{ data.times|length - 1 }}"></label><output id="stamp"></output>
+{% endif %}
+</div>
+<div id="plot" role="img" aria-label="{{ data.title }}"></div>
+<div class="legend"><span>{{ data.source }}</span>
+{% if data.mode!='pareto' %}
+<span>有效时段 {{ data.times|length - data.gaps|length }} / {{ data.times|length }}{% if data.gaps %}　<b>缺测 {{ data.gaps|length }}</b>{% endif %}</span>
+{% endif %}</div>
+</section>
+{% if data.hourly %}
+<details open><summary>小时明细　{{ data.hourly|length }} 个区间</summary>
+<div class="table"><table><thead><tr><th>工厂本地时间</th><th>良品数</th><th>采样状态</th></tr></thead>
+<tbody>{% for r in data.hourly %}
+<tr {% if r.Status!='ok' %}class="gap"{% endif %}><td>{{ r.LocalTime[5:16]|replace("T"," ") }} – {{ r.Until[11:19] }}</td><td>{{ r.GoodOutput if r.GoodOutput is not none else "—" }}</td><td>{{ "有效" if r.Status=="ok" else r.Status }}</td></tr>
+{% endfor %}</tbody></table></div></details>
+{% endif %}
+</main>
+<script id="chart-data" type="application/json">{{ data|tojson }}</script>
+</body></html>

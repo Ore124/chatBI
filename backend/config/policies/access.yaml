@@ -1,0 +1,11 @@
+roles:
+  admin: [query, export, apply]
+  user: [query, export, apply]
+  viewer: [query]
+limits:
+  preview: 100
+  characters: 20000
+  chart_rows: 50000
+  plot_points: 150000
+  identifiers: 500
+  andon_connections: 6

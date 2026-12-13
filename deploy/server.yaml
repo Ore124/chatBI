@@ -1,0 +1,15 @@
+# Compose overlay for an existing portal and its reverse proxy on the same Docker network.
+services:
+  agent:
+    environment:
+      PORTAL_URL: ${PORTAL_URL:?Set the private Open WebUI URL}
+      PUBLIC_URL: ${PUBLIC_URL:?Set the public same-origin ChatBI URL}
+    networks:
+      chatbi:
+        aliases: [manufacturing-chatbi-api]
+    volumes:
+      - ./backend/config/routes:/etc/chatbi/routes:ro
+networks:
+  chatbi:
+    external: true
+    name: ${CHATBI_NETWORK:-chatbi-internal}

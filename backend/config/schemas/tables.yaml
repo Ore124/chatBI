@@ -1,0 +1,182 @@
+DemoRuns:
+  db: DemoPlant
+  fields:
+    Id: long
+    SerialKey: string
+    LineKey: string
+    StationKey: string
+    MeasuredAt: datetime
+    StepCode: string
+    StepTitle: string
+    Result: int
+    VariantKey: string
+    Batch: string
+    ReceivedAt: datetime
+  utc: true
+DemoParts:
+  db: DemoPlant
+  fields:
+    RunKey: long
+    PartKey: string
+    SerialKey: string
+    LineKey: string
+    StationKey: string
+    VariantKey: string
+    MeasuredAt: datetime
+    StepTitle: string
+    Batch: string
+    ReceivedAt: datetime
+  utc: true
+DemoMeasurements:
+  db: DemoPlant
+  fields:
+    RunKey: long
+    SerialKey: string
+    LineKey: string
+    StationKey: string
+    VariantKey: string
+    MeasuredAt: datetime
+    StepTitle: string
+    Name: string
+    Value: string
+    Result: string
+    SpecLow: string
+    SpecHigh: string
+    ReceivedAt: datetime
+  utc: true
+DemoReadings:
+  db: DemoPlant
+  fields:
+    RunKey: long
+    SerialKey: string
+    LineKey: string
+    StationKey: string
+    VariantKey: string
+    MeasuredAt: datetime
+    StepTitle: string
+    Name: string
+    Value: string
+    ReceivedAt: datetime
+  utc: true
+DemoEfficiency:
+  db: DemoOperations
+  fields:
+    SiteName: string
+    BU: string
+    WorkLine: string
+    WorkDate: datetime
+    ObservedOee: real
+    GoalOee: real
+    UpdatedAt: datetime
+DemoStops:
+  db: DemoOperations
+  fields:
+    SiteName: string
+    BU: string
+    WorkLine: string
+    WorkDate: datetime
+    TeamKey: string
+    TeamLabel: string
+    Sku: string
+    LostDuration: real
+    StopType: string
+    StopGroup: string
+    CellCode: string
+    OperationGroup: string
+    StopDetail: string
+    StopNotes: string
+    StopReason: string
+    UpdatedAt: datetime
+    AssignedTo: string
+    DueAt: datetime
+    ActionState: string
+DemoAlerts:
+  db: DemoOperations
+  fields:
+    SiteName: string
+    BU: string
+    WorkLine: string
+    AlertKey: string
+    WorkDate: datetime
+    Sku: string
+    CellCode: string
+    AlertDetail: string
+    BadUnits: real
+    AlarmThreshold: real
+    HoldThreshold: real
+    TeamKey: string
+    TeamLabel: string
+    OperationGroup: string
+    HeldCount: string
+    AssignedTo: string
+    DueAt: datetime
+    ActionState: string
+    ActionNotes: string
+    UpdatedAt: datetime
+DemoReports:
+  db: DemoPlant
+  fields:
+    WorkLine: string
+    WorkDate: datetime
+    TeamKey: string
+    TeamLabel: string
+    UpdatedAt: datetime
+    ReportKey: string
+    Revision: long
+    TeamStart: datetime
+    TeamEnd: datetime
+    AcceptedCount: long
+DemoPower:
+  db: DemoUtilities
+  fields:
+    Channel: string
+    MeterKey: string
+    Value: real
+    Date: datetime
+    Time: timespan
+    Status: string
+DemoGas:
+  db: DemoUtilities
+  fields:
+    Channel: string
+    MeterKey: string
+    Value: real
+    Date: datetime
+    Time: timespan
+    Status: string
+DemoMeters:
+  db: DemoUtilities
+  fields:
+    BU: string
+    DepartmentKey: string
+    MeterKey: string
+    AreaLabel: string
+    ScaleFactor: string
+DemoMonthlyUse:
+  db: DemoPlant
+  fields:
+    Month: datetime
+    LineKey: string
+    UTabs: real
+  mock_only: true
+DemoCycles:
+  db: DemoPlant
+  fields:
+    CycleLineKey: string
+    CycleDay: datetime
+    CT: real
+  mock_only: true
+DemoCycleSamples:
+  db: DemoPlant
+  fields:
+    LineKey: string
+    MeasuredAt: datetime
+    CT: real
+  mock_only: true
+DemoHourlyCycles:
+  db: DemoPlant
+  fields:
+    LineKey: string
+    Hour: datetime
+    CT: real
+  mock_only: true

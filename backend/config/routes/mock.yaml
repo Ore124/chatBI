@@ -1,0 +1,9 @@
+base: http://warehouse.test
+catalog: http://catalog.test/demo/catalog
+hosts:
+  Demo-1: [http://primary.test, http://secondary.test]
+  Demo-3: [http://secondary.test]
+  Demo-2: [http://secondary.test]
+  Offline-1: [http://offline.test]
+  Demo-4: [http://primary.test]
+ct_locations: {"9001": "CT-9001", "9003": "CT-9003", "9002": "CT-9002"}

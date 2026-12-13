@@ -1,0 +1,44 @@
+name: manufacturing-chatbi
+services:
+  agent:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    env_file: .env
+    environment:
+      DATA_DIR: /var/lib/chatbi
+      PORTAL_URL: ${PORTAL_URL:-http://portal:8080}
+      PUBLIC_URL: ${PUBLIC_URL:-http://127.0.0.1:8096/chatbi}
+    volumes:
+      - data:/var/lib/chatbi
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health/ready')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  portal:
+    profiles: [demo]
+    image: ghcr.io/open-webui/open-webui:v0.14.0
+    environment:
+      CHATBI_SECRET: ${PIPE_SECRET:?Set PIPE_SECRET}
+      CHATBI_BACKEND: http://agent:8000
+      OFFLINE_MODE: "true"
+      ENABLE_OLLAMA_API: "false"
+      ENABLE_OPENAI_API: "false"
+      ENABLE_VERSION_UPDATE_CHECK: "false"
+      RAG_EMBEDDING_MODEL_AUTO_UPDATE: "false"
+      ENABLE_SIGNUP: "true"
+    volumes:
+      - portal-data:/app/backend/data
+  gateway:
+    profiles: [demo]
+    image: nginx:alpine
+    depends_on: [portal, agent]
+    ports:
+      - "127.0.0.1:8096:80"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+volumes:
+  data:
+  portal-data:

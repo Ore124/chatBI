@@ -1,0 +1,11 @@
+public_url: http://127.0.0.1:8096/chatbi
+model_base: https://api.deepseek.com
+model_id: deepseek-flash
+login: /demo/session
+query: /demo/analytics
+shift: /demo/shifts/
+apply: /demo/requests
+andon: /demo/counters
+utilization: /demo/utilization
+lines: DEMO_LINES
+equipment: DEMO_EQUIPMENT
