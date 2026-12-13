@@ -4,6 +4,7 @@
 
 独立 FastAPI Agent 负责查询、计算、导出、绘图与接口申请。Open WebUI 通过一个 [Thin Pipe](openwebui/chatbi_pipe.py) 提供独立模型入口。首期支持单台服务器、多进程、多用户。默认使用本地制造业模拟数据和中文规则规划器，无需内网或模型密钥。
 
+- [开发交接指南 · 准备 3 个 Tool 和 9 个 Skill，复制新对话开场指令](docs/handoff.md)
 - [架构、接口与业务口径](docs/architecture.md)
 - [场景示例与验证步骤](docs/examples.md)
 - [Windows、Docker、既有门户部署和数据源接入](docs/deployment.md)
